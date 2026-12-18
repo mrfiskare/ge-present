@@ -32,12 +32,13 @@ The ecosystem draws PSP games at the Vita's native 960×544 with GXM, alongside 
 | Repository | Role | Status |
 |---|---|---|
 | [ge-gxm](https://github.com/mrfiskare/ge-gxm) | PSP GE → Vita GXM translation core | In development |
-| [ge-bench](https://github.com/mrfiskare/ge-bench) | Baselines, profiling and regression measurements | Planned · scaffold only |
+| [ge-bench](https://github.com/mrfiskare/ge-bench) | Baselines, profiling and regression measurements | Software verified; hardware deferred |
 | [adrenaline-native-res](https://github.com/mrfiskare/adrenaline-native-res) | Integration fork of NativeRes; the final product | Fork · integration planned |
 | [ge-capture](https://github.com/mrfiskare/ge-capture) | Low-overhead, faithful live GE capture and transport | Planned · scaffold only |
 | [ge-cache](https://github.com/mrfiskare/ge-cache) | Graphics resource reuse and invalidation | Planned · scaffold only |
 | [ge-fast](https://github.com/mrfiskare/ge-fast) | Measured performance patches for ge-gxm | Planned · scaffold only |
 | **ge-present** (this repository) | Nonblocking frame delivery and pacing | Planned · scaffold only |
+| [ge-vita-companion](https://github.com/mrfiskare/ge-vita-companion) | Optional access to a physical Vita for hardware checks | In development |
 
 Development order: ge-gxm completion → ge-bench → adrenaline-native-res integration → ge-capture → ge-cache → ge-fast → ge-present → final integration and hardware validation in the fork. Benchmark evidence may reorder the optimization projects. No project's core tests may depend on a later project existing.
 
