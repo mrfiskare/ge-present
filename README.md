@@ -4,8 +4,12 @@
 
 Low-latency, nonblocking delivery of native frames: buffer lifecycle, GPU synchronization, VSync pacing and safe fallback, as a thin patch for the NativeRes fork.
 
-**Status: Planned · scaffold only.** This repository currently holds documentation and an implementation
-prompt. No code, tests, CI or releases exist yet.
+**Status: Implemented · host-tested (`#![no_std]`) and integrated into NativeRes M2.**
+The policy crate (`ge-present`) provides zero-dependency bounded buffer lifecycle tracking,
+wrap-safe GPU fence checks, VSync pacing, bounded hold/fallback classification, and honest
+presentation counters. Its code is synced into `adrenaline-native-res/core/src/ge_present.rs`
+for detached milestone builds alongside direct GPU-surface presentation in `vita/src/targets.rs`
+and async fencing in `ge-gxm`.
 
 ## Purpose
 
@@ -37,16 +41,35 @@ The ecosystem draws PSP games at the Vita's native 960×544 with GXM, alongside 
 | [ge-capture](https://github.com/mrfiskare/ge-capture) | Low-overhead, faithful live GE capture and transport | Planned · scaffold only |
 | [ge-cache](https://github.com/mrfiskare/ge-cache) | Graphics resource reuse and invalidation | Planned · scaffold only |
 | [ge-fast](https://github.com/mrfiskare/ge-fast) | Measured performance patches for ge-gxm | Planned · scaffold only |
-| **ge-present** (this repository) | Nonblocking frame delivery and pacing | Planned · scaffold only |
+| **ge-present** (this repository) | Nonblocking frame delivery and pacing | Implemented · integrated in M2 |
 | [ge-vita-companion](https://github.com/mrfiskare/ge-vita-companion) | Optional access to a physical Vita for hardware checks | In development |
 
 Development order: ge-gxm completion → ge-bench → adrenaline-native-res integration → ge-capture → ge-cache → ge-fast → ge-present → final integration and hardware validation in the fork. Benchmark evidence may reorder the optimization projects. No project's core tests may depend on a later project existing.
 
 ## Build and test
 
-Nothing is implemented yet. The implementation session will add a host-testable Rust policy module
-with `cargo test` tests (simulated clocks and queues, no fake GPU) and a fork patch with documented target
-build steps. Until then there is nothing to build.
+`ge-present` is a zero-dependency `#![no_std]` Rust crate with deterministic host tests
+(simulated clocks, wrap-around fences, ordering, bounded latency, repeats vs native frames,
+and safe fallback):
+
+```sh
+cargo +nightly-2026-10-01 fmt --all -- --check
+cargo +nightly-2026-10-01 clippy --workspace --all-targets -- -D warnings
+cargo +nightly-2026-10-01 test --workspace
+```
+
+### Public API
+
+- `lifecycle`: `BufferPool<N>`, `SlotState` (`Free` -> `Rendering` -> `InFlight` -> `Ready` ->
+  `Presented` -> `Retired` -> `Free`), `Acquire`, `fence_done`, `DEFAULT_SLOTS = 3`.
+- `pacing`: `Presenter<N>`, `PacingConfig`, `Mode`, `FrameInput`, `PresentAction`,
+  `PacingDecision`, `wait_budget_us`, `PSP_LCD_PERIOD_US`, `FRAME_DUE_US`, `FRAME_WAIT_US`,
+  `MAX_HELD_REFRESHES`.
+- `counters`: `PresentCounters` (separate tracking for `presented_native`, `repeated`, `dropped`,
+  `duplicates`, `fallback`, GPU waits, queue latency, and peak in-flight depth).
+
+All 12 host tests in `tests/presenter.rs` pass with zero warnings. Physical-Vita integration
+measurements are recorded in `adrenaline-native-res/docs/ge-milestones.md` (M2).
 
 ## Acceptance criteria
 

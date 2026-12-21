@@ -1,0 +1,9 @@
+[package]
+name = "ge-present"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Nonblocking frame delivery, bounded buffer lifecycle, GPU fencing and VSync pacing policy for NativeRes + ge-gxm"
+
+[lib]
+name = "ge_present"
