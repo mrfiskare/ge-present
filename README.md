@@ -4,7 +4,7 @@
 
 Low-latency, nonblocking delivery of native frames: buffer lifecycle, GPU synchronization, VSync pacing and safe fallback, as a thin patch for the NativeRes fork.
 
-**Status: Implemented · host-tested (`#![no_std]`) and integrated into NativeRes M2.**
+**Status: paused since 29 December 2026. Implemented, host-tested (`#![no_std]`) and integrated into the ge-gxm build.**
 The policy crate (`ge-present`) provides zero-dependency bounded buffer lifecycle tracking,
 wrap-safe GPU fence checks, VSync pacing, bounded hold/fallback classification, and honest
 presentation counters. Its code is synced into `adrenaline-native-res/core/src/ge_present.rs`
@@ -35,16 +35,18 @@ The ecosystem draws PSP games at the Vita's native 960×544 with GXM, alongside 
 
 | Repository | Role | Status |
 |---|---|---|
-| [ge-gxm](https://github.com/mrfiskare/ge-gxm) | PSP GE → Vita GXM translation core | In development |
-| [ge-bench](https://github.com/mrfiskare/ge-bench) | Baselines, profiling and regression measurements | Software verified; hardware deferred |
-| [adrenaline-native-res](https://github.com/mrfiskare/adrenaline-native-res) | Integration fork of NativeRes; the final product | Fork · integration planned |
-| [ge-capture](https://github.com/mrfiskare/ge-capture) | Low-overhead, faithful live GE capture and transport | Planned · scaffold only |
-| [ge-cache](https://github.com/mrfiskare/ge-cache) | Graphics resource reuse and invalidation | Planned · scaffold only |
-| [ge-fast](https://github.com/mrfiskare/ge-fast) | Measured performance patches for ge-gxm | Planned · scaffold only |
-| **ge-present** (this repository) | Nonblocking frame delivery and pacing | Implemented · integrated in M2 |
-| [ge-vita-companion](https://github.com/mrfiskare/ge-vita-companion) | Optional access to a physical Vita for hardware checks | In development |
+| [ge-gxm](https://github.com/mrfiskare/ge-gxm) | PSP GE → Vita GXM translation core | Paused since 29 December 2026: accurate, but too slow in heavy games |
+| [ge-bench](https://github.com/mrfiskare/ge-bench) | Baselines, profiling and regression measurements | In use, on a real Vita with real games too |
+| [adrenaline-native-res](https://github.com/mrfiskare/adrenaline-native-res) | Integration fork of NativeRes; holds the current renderer, KZODG | Feature work paused for a review, 31 December 2026 |
+| [ge-capture](https://github.com/mrfiskare/ge-capture) | Low-overhead, faithful live GE capture and transport | Implemented in the fork for ge-gxm; documentation only; paused |
+| [ge-cache](https://github.com/mrfiskare/ge-cache) | Graphics resource reuse and invalidation | First work merged into ge-gxm; documentation only; paused |
+| [ge-fast](https://github.com/mrfiskare/ge-fast) | Measured performance patches for ge-gxm | Patches taken into ge-gxm; paused |
+| **ge-present** (this repository) | Nonblocking frame delivery and pacing | Implemented for the ge-gxm build; paused |
+| [ge-vita-companion](https://github.com/mrfiskare/ge-vita-companion) | Optional access to a physical Vita for hardware checks | In use |
 
-Development order: ge-gxm completion → ge-bench → adrenaline-native-res integration → ge-capture → ge-cache → ge-fast → ge-present → final integration and hardware validation in the fork. Benchmark evidence may reorder the optimization projects. No project's core tests may depend on a later project existing.
+Current direction: since 29 December 2026 the renderer under development is KZODG, in
+[adrenaline-native-res](https://github.com/mrfiskare/adrenaline-native-res/tree/main/kzodg). It doesn't use ge-gxm, so the
+repositories that served the ge-gxm build are paused, not abandoned.
 
 ## Build and test
 
